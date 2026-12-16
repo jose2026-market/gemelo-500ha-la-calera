@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Campo Gemelo Digital SL</title>
-  <meta name="application-name" content="Campo Gemelo Digital SL" />
-  <meta name="apple-mobile-web-app-title" content="Campo Gemelo Digital SL" />
+  <title>Campo Gemelo Digital Ganadero</title>
+  <meta name="application-name" content="Campo Gemelo Digital Ganadero" />
+  <meta name="apple-mobile-web-app-title" content="Campo Gemelo Digital Ganadero" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0D5C2C" />
   <meta name="description" content="Sociedad Rural de San Luis. Ver su lote, leer la situación y salir con un informe. Sin desmonte y sin recortar el agua de bebida." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
-  <meta property="og:site_name" content="Campo Gemelo Digital SL" />
-  <meta property="og:title" content="Campo Gemelo Digital SL" />
+  <meta property="og:site_name" content="Campo Gemelo Digital Ganadero" />
+  <meta property="og:title" content="Campo Gemelo Digital Ganadero" />
   <meta property="og:description" content="Sociedad Rural de San Luis. Su lote en el mapa, para decidir." />
   <meta property="og:url" content="https://jose2026-market.github.io/campo-gemelo-digital-sl/" />
   <meta property="og:image" content="https://jose2026-market.github.io/campo-gemelo-digital-sl/assets/og-campo-gemelo-digital-sl.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Campo Gemelo Digital SL" />
+  <meta name="twitter:title" content="Campo Gemelo Digital Ganadero" />
   <meta name="twitter:description" content="Sociedad Rural de San Luis. Su lote en el mapa, para decidir." />
   <meta name="twitter:image" content="https://jose2026-market.github.io/campo-gemelo-digital-sl/assets/og-campo-gemelo-digital-sl.png" />
   <link rel="canonical" href="https://jose2026-market.github.io/campo-gemelo-digital-sl/" />
@@ -270,7 +270,7 @@
       text-align: center; pointer-events: none;
       box-shadow: 0 2px 12px rgba(0,0,0,.28);
     }
-    body.vista-inicio .aviso-sat, body.vista-informe .aviso-sat, body.vista-ubicar .aviso-sat, body.vista-sanidad .aviso-sat, body.vista-carbono .aviso-sat, body.vista-alerta .aviso-sat, body.vista-hacienda .aviso-sat, body.perimetro-listo .aviso-sat { display: none !important; }
+    body.vista-inicio .aviso-sat, body.vista-informe .aviso-sat, body.vista-ubicar .aviso-sat, body.vista-sanidad .aviso-sat, body.vista-carbono .aviso-sat, body.vista-alerta .aviso-sat, body.vista-hacienda .aviso-sat, body.vista-campos .aviso-sat, body.perimetro-listo .aviso-sat { display: none !important; }
     body.marcando-esquinas #map { cursor: crosshair; }
     .desplegables {
       position: absolute; z-index: 1100;
@@ -490,7 +490,7 @@
       display: block; font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
       color: var(--oro-claro); font-weight: 700;
     }
-    .topbar .who b { display: block; font-size: 22px; line-height: 1.15; color: var(--crema); }
+    .topbar .who b { display: block; font-size: 18px; line-height: 1.15; color: var(--crema); }
     .topbar-end { display: flex; align-items: center; gap: 10px; margin-left: auto; z-index: 2; }
     .topbar .desk { display: none; gap: 6px; }
     .topbar .desk button {
@@ -563,12 +563,51 @@
       border-radius: 8px; border: 1px solid var(--verde); background: var(--verde); color: #fff;
     }
     .informe-acciones button.sec { background: #fff; color: var(--verde); border-color: var(--oro); }
+    .campos-cargados { display: none; }
+    body.vista-campos .campos-cargados {
+      display: block; position: absolute; inset: 0; z-index: 1500;
+      background: var(--crema); color: var(--tierra);
+      overflow: auto; -webkit-overflow-scrolling: touch;
+      padding: calc(var(--topbar-h) + 18px + env(safe-area-inset-top, 0px)) 14px calc(104px + env(safe-area-inset-bottom, 0px));
+    }
+    .campos-cargados .hero, .campos-acciones, .campos-lista, #msgCampos { max-width: 720px; margin-left: auto; margin-right: auto; }
+    .campos-cargados .hero h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.15; color: var(--verde); }
+    .campos-cargados .hero p { margin: 0; font-size: 15px; line-height: 1.45; color: #5C564F; }
+    .campos-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px auto; }
+    .campos-acciones button {
+      flex: 1 1 150px; font-weight: 800; font-size: 15px; padding: 12px 10px;
+      border-radius: 8px; border: 1px solid var(--verde); background: var(--verde); color: #fff;
+    }
+    .campos-acciones button.sec { background: #fff; color: var(--verde); border-color: var(--oro); }
+    #msgCampos { margin-top: 0; }
+    #msgCampos.ok { background: #fff; border: 1px solid var(--oro-claro); padding: 8px 10px; border-radius: 8px; }
+    .campos-vacio {
+      background: #fff; border: 1px dashed var(--oro); border-radius: 12px;
+      padding: 14px; font-size: 15px; line-height: 1.4; color: #5C564F;
+    }
+    .campo-card {
+      background: #fff; border: 1px solid var(--oro-claro); border-radius: 12px;
+      padding: 12px; margin: 0 0 10px;
+    }
+    .campo-card.abierto { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde-suave); }
+    .campo-card h2 { margin: 0 0 4px; font-size: 18px; color: var(--verde); line-height: 1.25; word-break: break-word; }
+    .campo-card p { margin: 0 0 3px; font-size: 14px; line-height: 1.35; color: #1C2B26; }
+    .campo-card .campo-fecha { color: #5C564F; font-size: 13px; }
+    .campo-card .campo-botones, .campo-rename { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .campo-card .campo-botones button, .campo-rename button {
+      flex: 1 1 96px; margin: 0; font-weight: 800; font-size: 14px; padding: 11px 8px;
+      border-radius: 8px; border: 1px solid var(--verde); background: var(--verde); color: #fff;
+    }
+    .campo-card .campo-botones button.sec, .campo-rename button.sec { background: #fff; color: var(--verde); border-color: var(--oro); }
+    .campo-card .campo-botones button.peligro { background: #fff; color: #8A1F16; border-color: #8A1F16; }
+    .campo-rename[hidden] { display: none !important; }
+    .campo-rename input { flex: 1 1 160px; width: auto; min-width: 0; font-size: 16px; }
     .nav-bajo {
       position: absolute; z-index: 1700; left: 0; right: 0; bottom: 0;
       display: flex; background: var(--crema); border-top: 2px solid var(--oro);
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
     }
-    .nav-bajo button { flex: 1; border: 0; background: none; color: #5C564F; font-weight: 700; font-size: 13px; padding: 8px 4px; border-radius: 8px; }
+    .nav-bajo button { flex: 1; border: 0; background: none; color: #5C564F; font-weight: 700; font-size: 12px; line-height: 1.15; padding: 8px 3px; border-radius: 8px; white-space: normal; }
     .nav-bajo button.on { color: var(--verde); background: var(--verde-suave); }
     .bienvenida {
       position: fixed; inset: 0; z-index: 4000;
@@ -600,14 +639,14 @@
       width: 100%; border: 1px solid var(--verde); background: var(--verde);
       color: #fff; border-radius: 8px; font-weight: 800; font-size: 15px; padding: 12px 14px;
     }
-    body.vista-inicio .btn-menu, body.vista-informe .btn-menu, body.vista-ubicar .btn-menu, body.vista-sanidad .btn-menu, body.vista-carbono .btn-menu, body.vista-alerta .btn-menu, body.vista-hacienda .btn-menu { display: none; }
+    body.vista-inicio .btn-menu, body.vista-informe .btn-menu, body.vista-ubicar .btn-menu, body.vista-sanidad .btn-menu, body.vista-carbono .btn-menu, body.vista-alerta .btn-menu, body.vista-hacienda .btn-menu, body.vista-campos .btn-menu { display: none; }
     body.vista-visor .bar { padding-top: calc(var(--topbar-h) + 14px + env(safe-area-inset-top, 0px)); }
-    body.vista-inicio .mapa-wrap, body.vista-ubicar .mapa-wrap, body.vista-sanidad .mapa-wrap, body.vista-carbono .mapa-wrap, body.vista-alerta .mapa-wrap, body.vista-hacienda .mapa-wrap { pointer-events: none; }
-    body.vista-informe .mapa-wrap { visibility: hidden; pointer-events: none; }
+    body.vista-inicio .mapa-wrap, body.vista-ubicar .mapa-wrap, body.vista-sanidad .mapa-wrap, body.vista-carbono .mapa-wrap, body.vista-alerta .mapa-wrap, body.vista-hacienda .mapa-wrap, body.vista-campos .mapa-wrap { pointer-events: none; }
+    body.vista-informe .mapa-wrap, body.vista-campos .mapa-wrap { visibility: hidden; pointer-events: none; }
     .leaflet-container { background: #1c2b26; }
     .leaflet-tile-pane { z-index: 200; }
-    body.vista-visor .inicio, body.vista-informe .inicio, body.vista-ubicar .inicio, body.vista-sanidad .inicio, body.vista-carbono .inicio, body.vista-alerta .inicio, body.vista-hacienda .inicio { display: none; }
-    body.vista-visor .informe, body.vista-inicio .informe, body.vista-ubicar .informe, body.vista-sanidad .informe, body.vista-carbono .informe, body.vista-alerta .informe, body.vista-hacienda .informe { display: none; }
+    body.vista-visor .inicio, body.vista-informe .inicio, body.vista-ubicar .inicio, body.vista-sanidad .inicio, body.vista-carbono .inicio, body.vista-alerta .inicio, body.vista-hacienda .inicio, body.vista-campos .inicio { display: none; }
+    body.vista-visor .informe, body.vista-inicio .informe, body.vista-ubicar .informe, body.vista-sanidad .informe, body.vista-carbono .informe, body.vista-alerta .informe, body.vista-hacienda .informe, body.vista-campos .informe { display: none; }
     .ubicar { display: none; }
     body.vista-ubicar .ubicar {
       display: block; position: absolute; inset: 0; z-index: 1500;
@@ -770,8 +809,15 @@
     }
     #dropLote[hidden] { display: none; }
     @media (min-width: 900px) {
-      .topbar .desk { display: flex; }
-      .topbar .who { max-width: calc(100% - 520px); }
+      .topbar .desk { display: flex; flex-wrap: nowrap; justify-content: flex-end; max-width: none; }
+      .topbar .who {
+        position: static; left: auto; top: auto; transform: none;
+        text-align: left; max-width: none; flex: 1; min-width: 0;
+        padding-left: 8px;
+      }
+      .topbar .who small { font-size: 12px; letter-spacing: .04em; }
+      .topbar .who b { font-size: 16px; white-space: normal; }
+      .topbar .desk button { padding: 7px 8px; font-size: 12px; }
       .nav-bajo { display: none; }
     }
     body.vista-celular { background: #e7e0d0; }
@@ -784,7 +830,8 @@
     body.vista-celular .carbono,
     body.vista-celular .alerta,
     body.vista-celular .hacienda,
-    body.vista-celular .informe {
+    body.vista-celular .informe,
+    body.vista-celular .campos-cargados {
       left: 0;
       right: auto;
       width: min(420px, 100%);
@@ -834,16 +881,17 @@
       justify-self: center; text-align: center; max-width: none;
     }
     body.vista-celular .topbar .who small { font-size: 10px; letter-spacing: .03em; }
-    body.vista-celular .topbar .who b { font-size: 14px; white-space: nowrap; }
+    body.vista-celular .topbar .who b { font-size: 12px; line-height: 1.15; white-space: normal; }
     @media print {
-      .topbar, .nav-bajo, .btn-menu, .bar, .velo, .bienvenida, .mapa-wrap, .inicio, .ubicar, .sanidad, .carbono, .alerta, .hacienda, .informe-acciones { display: none !important; }
+      .topbar, .nav-bajo, .btn-menu, .bar, .velo, .bienvenida, .mapa-wrap, .inicio, .ubicar, .sanidad, .carbono, .alerta, .hacienda, .campos-cargados, .informe-acciones { display: none !important; }
       .informe { position: static; padding: 0; background: #fff; display: block !important; }
       .informe .papel { border: 0; }
     }
     .solo-celular { display: none; }
     @media (max-width: 899px) {
       .solo-celular { display: block !important; }
-      .solo-escritorio, #btnGuardarCampo, #listaCampos { display: none !important; }
+      .solo-escritorio, #listaCampos { display: none !important; }
+      .nav-bajo button { font-size: 11px; padding: 7px 2px; }
     }
     .consulta { margin-top: 10px; border: 1px solid var(--oro); background: var(--verde-suave); border-radius: 8px; padding: 8px; }
     .consulta b { color: var(--verde); font-size: 12px; }
@@ -1024,7 +1072,6 @@
         font-size: 12px;
         padding: 8px 10px;
       }
-      :root { --topbar-h: 64px; }
       .topbar {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -1042,7 +1089,9 @@
         grid-column: 2;
       }
       .topbar .who small { font-size: 10px; letter-spacing: .03em; }
-      .topbar .who b { font-size: 12.5px; }
+      .topbar .who { max-width: 52vw; }
+      .topbar .who b { font-size: 11.5px; line-height: 1.15; white-space: normal; }
+      :root { --topbar-h: 72px; }
     }
   </style>
 </head>
@@ -1060,11 +1109,12 @@
     <img class="logo" src="assets/logo-sociedad-rural-san-luis.png?v=oficial" alt="Sociedad Rural de San Luis" />
     <div class="who">
       <small>Sociedad Rural de San Luis</small>
-      <b>Campo Gemelo Digital SL</b>
+      <b>Campo Gemelo Digital Ganadero</b>
     </div>
     <div class="topbar-end">
       <nav class="desk" aria-label="Servicios">
         <button type="button" class="on" data-vista="inicio">Inicio</button>
+        <button type="button" data-vista="campos">Campos cargados</button>
         <button type="button" data-vista="visor">Territorio</button>
         <button type="button" data-vista="hacienda">Hacienda</button>
         <button type="button" data-vista="informe">Informe</button>
@@ -1087,8 +1137,9 @@
       <article class="acordeon" id="accCampo">
         <button type="button" class="cab" data-acc="accCampo"><div><small>2 · Mi establecimiento</small><b>Cargar campo o plano</b></div><i>+</i></button>
         <div class="cuerpo">
-          Un punto, las esquinas, o una foto JPG del plano de mensura. <span class="solo-escritorio">Puede guardar más de un campo y cambiar.</span> El límite declarado no es el padrón.
+          Un punto, las esquinas, o una foto JPG del plano de mensura. <span class="solo-escritorio">Puede guardar más de un campo y cambiar.</span> El límite declarado no es el padrón. La lista queda en Campos cargados.
           <button type="button" id="btnIrConsulta">Ir a Mi campo</button>
+          <button type="button" id="btnIrCampos">Ver campos cargados</button>
           <button type="button" id="btnIrUbicar">Ubicar por WhatsApp</button>
         </div>
       </article>
@@ -1225,8 +1276,23 @@
       <button type="button" class="sec" id="btnVolverMapa">Volver al mapa</button>
     </div>
   </section>
+  <section class="campos-cargados" id="camposCargados">
+    <div class="hero">
+      <h1>Campos cargados</h1>
+      <p>Quedan en este navegador. Si cierra la página y vuelve a entrar, los sigue viendo. En otra computadora o en otro teléfono no aparecen solos: exporte el respaldo e impórtelo allá.</p>
+    </div>
+    <div class="campos-acciones">
+      <button type="button" id="btnCampoNuevo">Campo nuevo</button>
+      <button type="button" class="sec" id="btnExportarCampos">Exportar respaldo</button>
+      <button type="button" class="sec" id="btnImportarCampos">Importar respaldo</button>
+      <input id="archivoCampos" type="file" accept="application/json,.json" hidden />
+    </div>
+    <p class="aviso" id="msgCampos" hidden></p>
+    <div class="campos-lista" id="listaCamposCargados"></div>
+  </section>
   <nav class="nav-bajo" aria-label="Navegación">
     <button type="button" class="on" data-vista="inicio">Inicio</button>
+    <button type="button" data-vista="campos">Campos cargados</button>
     <button type="button" data-vista="visor">Territorio</button>
     <button type="button" data-vista="hacienda">Hacienda</button>
     <button type="button" data-vista="informe">Informe</button>
@@ -1235,7 +1301,7 @@
   <div class="velo" id="velo"></div>
   <aside class="bar" id="bar">
     <div class="bar-head">
-      <b class="title">Campo Gemelo Digital SL</b>
+      <b class="title">Campo Gemelo Digital Ganadero</b>
       <button type="button" class="btn-cerrar" id="btnCerrar" aria-label="Cerrar menú">×</button>
     </div>
     <p class="lead">Consulta: identificar el campo y leer la situación actual de este lugar (INTA, suelos, OTBN, potreros y animales de ahora). La prueba de carga y días va en la solapa Manejo.</p>
@@ -1277,6 +1343,8 @@
 
       <div class="paso">
         <p><b class="nro">B</b> <b>¿Dónde está el campo?</b> Pregunte <u>una</u> de estas dos cosas (las dos valen):</p>
+        <label for="fLocalidad">Localidad</label>
+        <input id="fLocalidad" type="text" placeholder="Ej. La Calera" autocomplete="address-level2" />
         <p><b>1 · Las coordenadas del plano de mensura</b> — tabla de latitud y longitud (φ y λ), grados, minutos y segundos. Ejemplo: <b>33°15'20" S</b> y <b>66°48'10" O</b>.</p>
         <p class="aviso">No use las columnas X e Y (números grandes de 7 cifras: Gauss-Krüger). Si el plano solo trae 2 vértices, péguelos: las otras esquinas se marcan tocando el alambrado en el satélite.</p>
         <p><b>Una esquina</b> (para ubicar el punto)</p>
@@ -1353,6 +1421,7 @@
 
       <button type="button" id="btnVerCampo">Ver el campo y leer la situación actual</button>
       <button type="button" id="btnGuardarCampo" class="sec">Guardar este campo</button>
+      <p class="hint">Para verlos todos, renombrar, borrar o bajar un respaldo, abra la solapa Campos cargados.</p>
       <div id="enlaceCelular" class="solo-escritorio" hidden>
         <p class="hint">Guardado en esta computadora. En el celular se ve el perímetro y no se guarda.</p>
         <input id="enlaceCelularUrl" type="text" readonly />
@@ -1536,6 +1605,10 @@
     const MARCA = "Gemelo Digital Ganadero";
     const DEMO_NOMBRE = "Gemelo Digital Ganadero";
     const KEY = "gemelo-500ha-manejo-v1";
+    const NOMBRE_PRODUCTO = "Campo Gemelo Digital Ganadero";
+    function nuevoIdCampo() {
+      return "c-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    }
     function esMovil() { return window.matchMedia("(max-width: 900px)").matches; }
     function codificarVer(obj) {
       return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
@@ -1972,11 +2045,16 @@
 
     function loadStore() {
       try {
-        if (esMovil()) {
-          try { localStorage.removeItem(KEY); } catch (e) {}
-          return {};
+        const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+        if (!Array.isArray(raw.camposGuardados)) raw.camposGuardados = [];
+        if (esMovil() || vistaCelular) {
+          return {
+            camposGuardados: raw.camposGuardados,
+            campoAbiertoId: raw.campoAbiertoId || ""
+          };
         }
-        return JSON.parse(localStorage.getItem(KEY) || "{}");
+        return raw;
       } catch (e) { return {}; }
     }
     function saveStore(s) {
@@ -1990,6 +2068,7 @@
       store.nombreCampo = esMovil() ? "" : DEMO_NOMBRE;
     }
     if (!Array.isArray(store.camposGuardados)) store.camposGuardados = [];
+    let campoAbiertoId = store.campoAbiertoId || "";
     if (!store.especie) store.especie = "cria";
     if (!store.mejoras) store.mejoras = { lotes: false, agua: false, siembra: false };
     const ESTACION = {
@@ -3086,7 +3165,7 @@
       store.nombreCampo = n;
       saveStore(store);
       document.querySelector(".title").textContent = n;
-      document.title = "Campo Gemelo Digital SL";
+      document.title = NOMBRE_PRODUCTO;
       document.getElementById("cartelNombre").textContent = n;
       pintarCartelCampo();
       const prod = document.getElementById("fProd");
@@ -3476,27 +3555,456 @@
       el.hidden = false;
       el.textContent = msg;
     }
+    let idsCamposListos = false;
+    function asegurarIdsCampos() {
+      if (idsCamposListos) return;
+      idsCamposListos = true;
+      let cambio = false;
+      (store.camposGuardados || []).forEach((c) => {
+        if (!c || typeof c !== "object") return;
+        if (!c.id) { c.id = nuevoIdCampo(); cambio = true; }
+      });
+      if (cambio) persistirCampos();
+    }
+    function persistirCampos() {
+      try {
+        let base = {};
+        try {
+          const parsed = JSON.parse(localStorage.getItem(KEY) || "{}");
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) base = parsed;
+        } catch (e) { base = {}; }
+        base.camposGuardados = store.camposGuardados || [];
+        base.campoAbiertoId = campoAbiertoId || "";
+        if (!(esMovil() || vistaCelular)) {
+          store.camposGuardados = base.camposGuardados;
+          store.campoAbiertoId = base.campoAbiertoId;
+          saveStore(store);
+          return true;
+        }
+        localStorage.setItem(KEY, JSON.stringify(base));
+        return true;
+      } catch (e) { return false; }
+    }
+    function claveLecturaCampo(c) {
+      if (!c) return "";
+      const nombre = String(c.nombre || c.prod || "").trim().toLowerCase();
+      const r = Array.isArray(c.anillo) ? c.anillo : null;
+      const p = (r && r[0]) ? (Number(r[0][0]).toFixed(3) + "," + Number(r[0][1]).toFixed(3)) : "";
+      return nombre + "|" + p;
+    }
+    function moverLecturas(storageKey, desde, hacia) {
+      if (!desde || !hacia || desde === hacia) return;
+      try {
+        const all = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        if (!all || typeof all !== "object" || !Array.isArray(all[desde])) return;
+        if (!Array.isArray(all[hacia])) all[hacia] = [];
+        all[desde].forEach((item) => {
+          const ya = all[hacia].some((x) => x && item && x.fecha === item.fecha && x.texto === item.texto);
+          if (!ya) all[hacia].push(item);
+        });
+        delete all[desde];
+        localStorage.setItem(storageKey, JSON.stringify(all));
+      } catch (e) {}
+    }
+    function decirCampos(txt, bien) {
+      const el = document.getElementById("msgCampos");
+      if (!el) return;
+      el.hidden = !txt;
+      el.className = bien ? "ok" : "aviso";
+      el.textContent = txt || "";
+    }
+    function coordsCampo(c) {
+      let lat = parseAngulo(c && c.lat, "lat");
+      let lon = parseAngulo(c && c.lon, "lon");
+      if (!puntoValido(lat, lon) && c && Array.isArray(c.anillo) && c.anillo.length) {
+        let sLa = 0, sLo = 0, n = 0;
+        c.anillo.forEach((p) => {
+          const la = Number(p[0]), lo = Number(p[1]);
+          if (isFinite(la) && isFinite(lo)) { sLa += la; sLo += lo; n += 1; }
+        });
+        if (n) { lat = sLa / n; lon = sLo / n; }
+      }
+      if (puntoValido(lat, lon)) return textoGps(lat, lon);
+      return "";
+    }
+    function lugarCampo(c) {
+      const loc = String((c && c.localidad) || "").trim();
+      const coords = coordsCampo(c);
+      if (loc && coords) return loc + " · " + coords;
+      if (loc) return loc;
+      return coords || "Sin ubicación";
+    }
+    function haCampoTxt(c) {
+      const n = parseNum(c && c.ha);
+      if (!isFinite(n) || n <= 0) return "Sin hectáreas";
+      const t = n >= 20 ? String(Math.round(n)) : String(Math.round(n * 10) / 10).replace(".", ",");
+      return t + " ha";
+    }
+    function cuandoCampo(c) {
+      const iso = (c && (c.actualizado || c.fecha)) || "";
+      if (!iso) return "Sin fecha";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "Sin fecha";
+      try {
+        return d.toLocaleString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      } catch (e) {
+        return d.toISOString().slice(0, 16).replace("T", " ");
+      }
+    }
+    function htmlCampoCard(c) {
+      const id = escHtml(c.id || "");
+      const nom = c.nombre || c.prod || "Campo";
+      const abierto = !!(c.id && c.id === campoAbiertoId);
+      const prop = String(c.propietario || "").trim();
+      return "<article class='campo-card" + (abierto ? " abierto" : "") + "'>" +
+        "<h2>" + escHtml(nom) + (abierto ? " · abierto" : "") + "</h2>" +
+        (prop ? "<p>Productor: " + escHtml(prop) + "</p>" : "") +
+        "<p>" + escHtml(lugarCampo(c)) + "</p>" +
+        "<p>" + escHtml(haCampoTxt(c)) + "</p>" +
+        "<p class='campo-fecha'>Actualizado: " + escHtml(cuandoCampo(c)) + "</p>" +
+        "<div class='campo-botones'>" +
+          "<button type='button' data-abrir-campo='" + id + "'>Abrir</button>" +
+          "<button type='button' class='sec' data-renombrar-campo='" + id + "'>Renombrar</button>" +
+          "<button type='button' class='peligro' data-borrar-campo='" + id + "'>Borrar</button>" +
+        "</div>" +
+        "<div class='campo-rename' hidden>" +
+          "<input type='text' value='" + escHtml(nom) + "' maxlength='80' aria-label='Nuevo nombre' />" +
+          "<button type='button' data-ren-ok='" + id + "'>Guardar nombre</button>" +
+          "<button type='button' class='sec' data-ren-no='" + id + "'>Cancelar</button>" +
+        "</div></article>";
+    }
+    function htmlCampoFila(c) {
+      const id = escHtml(c.id || "");
+      const nom = c.nombre || c.prod || "Campo";
+      const n = parseNum(c.ha);
+      return "<div class='fila-campo'><span>" + escHtml(nom) +
+        ((isFinite(n) && n > 0) ? " · " + Math.round(n) + " ha" : "") +
+        (c.sanidad && c.sanidad.length ? " · condición corporal" : "") +
+        "</span>" +
+        "<button type='button' data-abrir-campo='" + id + "'>Usar</button>" +
+        "<button type='button' class='sec' data-borrar-campo='" + id + "'>Quitar</button></div>";
+    }
     function pintarListaCampos() {
-      const box = document.getElementById("listaCampos");
-      if (!box) return;
+      asegurarIdsCampos();
       const lista = store.camposGuardados || [];
-      if (!lista.length) {
-        box.innerHTML = "<p class='hint' style='margin:4px 0'>Todavía no hay campos guardados en este teléfono.</p>";
+      const box = document.getElementById("listaCampos");
+      const tab = document.getElementById("listaCamposCargados");
+      if (box) {
+        box.innerHTML = lista.length
+          ? lista.map(htmlCampoFila).join("")
+          : "<p class='hint' style='margin:4px 0'>Todavía no hay campos guardados en esta computadora.</p>";
+      }
+      if (tab) {
+        tab.innerHTML = lista.length
+          ? lista.map(htmlCampoCard).join("")
+          : "<p class='campos-vacio'>Todavía no hay campos. Toque Campo nuevo, cargue el nombre y la ubicación, y después Guardar este campo.</p>";
+      }
+    }
+    function guardarCampoDesdeForm() {
+      const snap = snapshotFormCampo();
+      if (!snap.lat && !snap.limites && !(Array.isArray(snap.anillo) && snap.anillo.length >= 3)) {
+        decirPlano("Cargue un punto, las esquinas o un plano antes de guardar.");
+        decirCampos("Cargue un punto, las esquinas o un plano antes de guardar.", false);
+        return false;
+      }
+      if (!snap.nombre) snap.nombre = "Campo " + ((store.camposGuardados || []).length + 1);
+      snap.prod = snap.nombre;
+      const ahora = new Date().toISOString();
+      let idx = campoAbiertoId
+        ? (store.camposGuardados || []).findIndex((c) => c && c.id === campoAbiertoId)
+        : -1;
+      if (idx < 0) {
+        const nom = snap.nombre.trim().toLowerCase();
+        idx = (store.camposGuardados || []).findIndex((c) => String((c && (c.nombre || c.prod)) || "").trim().toLowerCase() === nom);
+      }
+      let eraNuevo = false;
+      if (idx >= 0) {
+        const prev = store.camposGuardados[idx];
+        const claveAntes = claveLecturaCampo(prev);
+        snap.id = prev.id || nuevoIdCampo();
+        snap.fecha = prev.fecha || ahora;
+        snap.actualizado = ahora;
+        if (prev.sanidad) snap.sanidad = prev.sanidad;
+        if (prev.pastizal) snap.pastizal = prev.pastizal;
+        store.camposGuardados[idx] = Object.assign({}, prev, snap);
+        campoAbiertoId = snap.id;
+        const claveDespues = claveLecturaCampo(store.camposGuardados[idx]);
+        if (claveAntes !== claveDespues) {
+          moverLecturas("gemelo-sanidad-campo-v1", claveAntes, claveDespues);
+          moverLecturas("gemelo-pastizal-campo-v1", claveAntes, claveDespues);
+        }
+      } else {
+        snap.id = nuevoIdCampo();
+        snap.fecha = ahora;
+        snap.actualizado = ahora;
+        store.camposGuardados.push(snap);
+        campoAbiertoId = snap.id;
+        idx = store.camposGuardados.length - 1;
+        eraNuevo = true;
+      }
+      store.campoActivo = store.camposGuardados[idx];
+      store.campoAbiertoId = campoAbiertoId;
+      aplicarNombre(snap.nombre);
+      const ok = persistirCampos();
+      pintarListaCampos();
+      const guardado = store.camposGuardados[idx];
+      const cajaEnlace = document.getElementById("enlaceCelular");
+      const inputEnlace = document.getElementById("enlaceCelularUrl");
+      if (guardado && guardado.anillo && guardado.anillo.length >= 3 && cajaEnlace && inputEnlace && !(esMovil() || vistaCelular)) {
+        const url = location.origin + location.pathname + "?ver=" + encodeURIComponent(codificarVer({
+          n: guardado.nombre,
+          ha: guardado.ha || "",
+          r: guardado.anillo.map((p) => [Math.round(p[0] * 1e5) / 1e5, Math.round(p[1] * 1e5) / 1e5]),
+          p: guardado.propietario || ""
+        }));
+        inputEnlace.value = url;
+        cajaEnlace.hidden = false;
+      }
+      const msg = ok
+        ? (eraNuevo ? "Campo guardado en este navegador." : "Campo actualizado.")
+        : "No se pudo guardar. Si el navegador está lleno, exporte un respaldo y borre alguno.";
+      decirPlano(msg);
+      decirCampos(msg, ok);
+      return ok;
+    }
+    function sincronizarCampoAbierto() {
+      if (!campoAbiertoId) return false;
+      const idx = (store.camposGuardados || []).findIndex((c) => c && c.id === campoAbiertoId);
+      if (idx < 0) return false;
+      const prev = store.camposGuardados[idx];
+      const snap = snapshotFormCampo();
+      if (!snap.nombre) snap.nombre = prev.nombre || prev.prod || "";
+      if (!snap.prod) snap.prod = snap.nombre;
+      const claveAntes = claveLecturaCampo(prev);
+      snap.id = prev.id;
+      snap.fecha = prev.fecha || prev.actualizado || new Date().toISOString();
+      snap.actualizado = new Date().toISOString();
+      if (prev.sanidad) snap.sanidad = prev.sanidad;
+      if (prev.pastizal) snap.pastizal = prev.pastizal;
+      store.camposGuardados[idx] = Object.assign({}, prev, snap);
+      store.campoActivo = store.camposGuardados[idx];
+      store.campoAbiertoId = campoAbiertoId;
+      const claveDespues = claveLecturaCampo(store.camposGuardados[idx]);
+      if (claveAntes !== claveDespues) {
+        moverLecturas("gemelo-sanidad-campo-v1", claveAntes, claveDespues);
+        moverLecturas("gemelo-pastizal-campo-v1", claveAntes, claveDespues);
+      }
+      const ok = persistirCampos();
+      try { pintarListaCampos(); } catch (e) {}
+      return ok;
+    }
+    function renombrarCampo(id, nombreNuevo) {
+      const nom = String(nombreNuevo || "").trim();
+      if (!nom) return "Escriba un nombre.";
+      const idx = (store.camposGuardados || []).findIndex((c) => c && c.id === id);
+      if (idx < 0) return "No se encontró el campo.";
+      const dup = store.camposGuardados.some((c) => c && c.id !== id && String(c.nombre || c.prod || "").trim().toLowerCase() === nom.toLowerCase());
+      if (dup) return "Ya hay un campo con ese nombre.";
+      const prev = store.camposGuardados[idx];
+      const claveAntes = claveLecturaCampo(prev);
+      prev.nombre = nom;
+      prev.prod = nom;
+      prev.actualizado = new Date().toISOString();
+      const claveDespues = claveLecturaCampo(prev);
+      if (claveAntes !== claveDespues) {
+        moverLecturas("gemelo-sanidad-campo-v1", claveAntes, claveDespues);
+        moverLecturas("gemelo-pastizal-campo-v1", claveAntes, claveDespues);
+      }
+      if (campoAbiertoId === id) {
+        const prod = document.getElementById("fProd");
+        if (prod) prod.value = nom;
+        aplicarNombre(nom);
+      }
+      if (store.campoActivo && store.campoActivo.id === id) {
+        store.campoActivo.nombre = nom;
+        store.campoActivo.prod = nom;
+        store.campoActivo.actualizado = prev.actualizado;
+      }
+      if (!persistirCampos()) return "No se pudo guardar el nombre.";
+      pintarListaCampos();
+      return "";
+    }
+    function borrarCampo(id) {
+      const idx = (store.camposGuardados || []).findIndex((c) => c && c.id === id);
+      if (idx < 0) return;
+      const c = store.camposGuardados[idx];
+      const nom = c.nombre || c.prod || "este campo";
+      if (!window.confirm("¿Borrar «" + nom + "» de este navegador? No se deshace. Si exportó un respaldo, puede importarlo de nuevo.")) return;
+      const clave = claveLecturaCampo(c);
+      store.camposGuardados.splice(idx, 1);
+      if (campoAbiertoId === id) campoAbiertoId = "";
+      if (store.campoActivo && store.campoActivo.id === id) store.campoActivo = null;
+      try {
+        ["gemelo-sanidad-campo-v1", "gemelo-pastizal-campo-v1"].forEach((k) => {
+          const all = JSON.parse(localStorage.getItem(k) || "{}");
+          if (all && all[clave]) {
+            delete all[clave];
+            localStorage.setItem(k, JSON.stringify(all));
+          }
+        });
+      } catch (e) {}
+      const ok = persistirCampos();
+      pintarListaCampos();
+      decirCampos(ok ? ("Se borró " + nom + ".") : "No se pudo borrar.", ok);
+    }
+    function abrirCampoGuardado(id) {
+      const c = (store.camposGuardados || []).find((x) => x && x.id === id);
+      if (!c) return;
+      aplicarFormCampo(c);
+      campoAbiertoId = c.id;
+      store.campoAbiertoId = c.id;
+      try { cargarCampoProductor(); } catch (e) {}
+      decirPlano("Campo abierto: " + (c.nombre || "sin nombre") + ". Puede cambiar datos y tocar Guardar este campo.");
+      decirCampos("Abierto en el mapa: " + (c.nombre || "sin nombre") + ". Si cambia un dato, toque Guardar este campo.", true);
+      pintarListaCampos();
+    }
+    function empezarCampoNuevo() {
+      campoAbiertoId = "";
+      store.campoAbiertoId = "";
+      store.anilloCampo = null;
+      ["fProd", "fPropietario", "fTel", "fLat", "fLon", "fHaCampo", "fLimites", "fLocalidad", "fCabezas"].forEach((fid) => {
+        const el = document.getElementById(fid);
+        if (el) el.value = "";
+      });
+      try { limiteReal.clearLayers(); } catch (e) {}
+      mostrarVista("visor");
+      const caja = document.getElementById("cajaCampo");
+      const btn = document.getElementById("btnMiCampo");
+      if (caja) caja.hidden = false;
+      if (btn) {
+        btn.classList.add("on");
+        btn.setAttribute("aria-expanded", "true");
+      }
+      setPanel(true);
+      const prod = document.getElementById("fProd");
+      if (prod) prod.focus();
+      decirPlano("Campo nuevo. Cargue el nombre y la ubicación, y toque Guardar este campo.");
+      decirCampos("Campo nuevo. Los que ya estaban guardados siguen en la lista.", true);
+    }
+    function exportarCampos() {
+      let sanidad = {}, pastizal = {};
+      try { sanidad = leerSanidadLocal(); } catch (e) { sanidad = {}; }
+      try { pastizal = leerPastizalLocal(); } catch (e) { pastizal = {}; }
+      const payload = {
+        producto: NOMBRE_PRODUCTO,
+        version: 1,
+        exportado: new Date().toISOString(),
+        campos: store.camposGuardados || [],
+        sanidad: sanidad,
+        pastizal: pastizal
+      };
+      const json = JSON.stringify(payload, null, 2);
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "campos-gemelo-digital-ganadero.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      const n = payload.campos.length;
+      decirCampos(n
+        ? ("Respaldo descargado con " + n + (n === 1 ? " campo." : " campos.") + " Guarde el archivo para importarlo en esta u otra computadora.")
+        : "Se descargó un respaldo vacío.", true);
+    }
+    function mezclarLecturas(storageKey, extra) {
+      if (!extra || typeof extra !== "object" || Array.isArray(extra)) return;
+      try {
+        const all = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        const base = (all && typeof all === "object" && !Array.isArray(all)) ? all : {};
+        Object.keys(extra).forEach((k) => {
+          if (k === "__proto__" || k === "constructor" || k === "prototype") return;
+          if (!Array.isArray(extra[k])) return;
+          if (!Array.isArray(base[k])) base[k] = [];
+          extra[k].forEach((item) => {
+            if (!item || typeof item !== "object") return;
+            const ya = base[k].some((x) => x && x.fecha === item.fecha && x.texto === item.texto);
+            if (!ya) base[k].push(item);
+          });
+        });
+        localStorage.setItem(storageKey, JSON.stringify(base));
+      } catch (e) {}
+    }
+    function importarRespaldo(data) {
+      const campos = Array.isArray(data) ? data : (data && Array.isArray(data.campos) ? data.campos : null);
+      if (!campos) throw new Error("formato");
+      let sumados = 0, actualizados = 0;
+      campos.forEach((src) => {
+        if (!src || typeof src !== "object" || Array.isArray(src)) return;
+        const copia = JSON.parse(JSON.stringify(src));
+        let idx = copia.id
+          ? store.camposGuardados.findIndex((c) => c && c.id === copia.id)
+          : -1;
+        if (idx < 0) {
+          const nom = String(copia.nombre || copia.prod || "").trim().toLowerCase();
+          if (nom) idx = store.camposGuardados.findIndex((c) => c && String(c.nombre || c.prod || "").trim().toLowerCase() === nom);
+        }
+        if (idx >= 0) {
+          const prev = store.camposGuardados[idx];
+          copia.id = prev.id || copia.id || nuevoIdCampo();
+          if (!copia.fecha) copia.fecha = prev.fecha || copia.actualizado || new Date().toISOString();
+          if (!copia.actualizado) copia.actualizado = copia.fecha;
+          store.camposGuardados[idx] = Object.assign({}, prev, copia);
+          if (!store.camposGuardados[idx].sanidad && prev.sanidad) store.camposGuardados[idx].sanidad = prev.sanidad;
+          if (!store.camposGuardados[idx].pastizal && prev.pastizal) store.camposGuardados[idx].pastizal = prev.pastizal;
+          actualizados += 1;
+        } else {
+          if (!copia.id) copia.id = nuevoIdCampo();
+          if (!copia.nombre && !copia.prod) copia.nombre = "Campo " + (store.camposGuardados.length + 1);
+          if (!copia.prod) copia.prod = copia.nombre;
+          if (!copia.fecha) copia.fecha = copia.actualizado || new Date().toISOString();
+          if (!copia.actualizado) copia.actualizado = copia.fecha;
+          store.camposGuardados.push(copia);
+          sumados += 1;
+        }
+      });
+      if (data && !Array.isArray(data)) {
+        mezclarLecturas("gemelo-sanidad-campo-v1", data.sanidad);
+        mezclarLecturas("gemelo-pastizal-campo-v1", data.pastizal);
+      }
+      if (!persistirCampos()) throw new Error("cuota");
+      pintarListaCampos();
+      return { sumados: sumados, actualizados: actualizados };
+    }
+    function alClickListaCampos(ev) {
+      const abrir = ev.target.closest("[data-abrir-campo]");
+      const borrar = ev.target.closest("[data-borrar-campo]");
+      const ren = ev.target.closest("[data-renombrar-campo]");
+      const ok = ev.target.closest("[data-ren-ok]");
+      const no = ev.target.closest("[data-ren-no]");
+      if (abrir) { abrirCampoGuardado(abrir.getAttribute("data-abrir-campo")); return; }
+      if (borrar) { borrarCampo(borrar.getAttribute("data-borrar-campo")); return; }
+      if (ren) {
+        const card = ren.closest(".campo-card");
+        const form = card && card.querySelector(".campo-rename");
+        if (form) {
+          form.hidden = false;
+          const input = form.querySelector("input");
+          if (input) { input.focus(); input.select(); }
+        }
         return;
       }
-      box.innerHTML = lista.map((c, i) =>
-        "<div class='fila-campo'><span>" + escHtml(c.nombre || ("Campo " + (i + 1))) +
-        (c.ha ? " · " + Math.round(c.ha) + " ha" : "") +
-        (c.sanidad && c.sanidad.length ? " · condición corporal" : "") + "</span>" +
-        "<button type='button' data-usar='" + i + "'>Usar</button>" +
-        "<button type='button' class='sec' data-borrar='" + i + "'>Quitar</button></div>"
-      ).join("");
+      if (no) {
+        const card = no.closest(".campo-card");
+        const form = card && card.querySelector(".campo-rename");
+        if (form) form.hidden = true;
+        return;
+      }
+      if (ok) {
+        const card = ok.closest(".campo-card");
+        const input = card && card.querySelector(".campo-rename input");
+        const err = renombrarCampo(ok.getAttribute("data-ren-ok"), input ? input.value : "");
+        if (err) decirCampos(err, false);
+        else decirCampos("Nombre actualizado.", true);
+      }
     }
     function snapshotFormCampo() {
       return {
         nombre: (document.getElementById("fProd").value || store.nombreCampo || "").trim(),
         prod: (document.getElementById("fProd").value || "").trim(),
         propietario: (document.getElementById("fPropietario") && document.getElementById("fPropietario").value || "").trim(),
+        localidad: ((document.getElementById("fLocalidad") || {}).value || "").trim(),
         tel: (document.getElementById("fTel").value || "").trim(),
         especie: especieId(),
         nLotes: nLotesAct(),
@@ -3516,9 +4024,17 @@
       };
     }
     function aplicarFormCampo(c) {
+      if (!c) return;
+      const nomLista = String(c.nombre || c.prod || "").trim().toLowerCase();
+      const hallado = c.id
+        ? c
+        : (nomLista && (store.camposGuardados || []).find((x) => x && String(x.nombre || x.prod || "").trim().toLowerCase() === nomLista));
+      if (hallado && hallado.id) campoAbiertoId = hallado.id;
       document.getElementById("fProd").value = c.prod || c.nombre || "";
       const elProp = document.getElementById("fPropietario");
       if (elProp) elProp.value = c.propietario || "";
+      const elLoc = document.getElementById("fLocalidad");
+      if (elLoc) elLoc.value = c.localidad || "";
       document.getElementById("fTel").value = c.tel || "";
       if (c.especie) syncEspecie(c.especie);
       const elCab = document.getElementById("fCabezas");
@@ -3745,6 +4261,49 @@
       }
       return out.length >= 3 ? out : [];
     }
+    function segmentosSeCruzan(a, b, c, d) {
+      function cruz(p, q, r) {
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+      }
+      function signo(v) {
+        const eps = 1e-12;
+        if (v > eps) return 1;
+        if (v < -eps) return -1;
+        return 0;
+      }
+      const s1 = signo(cruz(a, b, c));
+      const s2 = signo(cruz(a, b, d));
+      const s3 = signo(cruz(c, d, a));
+      const s4 = signo(cruz(c, d, b));
+      if (!s1 || !s2 || !s3 || !s4) return false;
+      return s1 !== s2 && s3 !== s4;
+    }
+    function anilloSeCruza(ring) {
+      const n = ring.length;
+      if (n < 4) return false;
+      for (let i = 0; i < n; i++) {
+        const a = ring[i], b = ring[(i + 1) % n];
+        for (let j = i + 2; j < n; j++) {
+          if (i === 0 && j === n - 1) continue;
+          const c = ring[j], d = ring[(j + 1) % n];
+          if (segmentosSeCruzan(a, b, c, d)) return true;
+        }
+      }
+      return false;
+    }
+    function ordenarAnilloPorAngulo(pts) {
+      const cy = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+      const cx = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+      const out = pts.map((p) => [p[0], p[1]]);
+      out.sort((a, b) => Math.atan2(a[0] - cy, a[1] - cx) - Math.atan2(b[0] - cy, b[1] - cx));
+      let area = 0;
+      for (let i = 0; i < out.length; i++) {
+        const j = (i + 1) % out.length;
+        area += out[i][1] * out[j][0] - out[j][1] * out[i][0];
+      }
+      if (area < 0) out.reverse();
+      return out;
+    }
     function normalizarAnilloCampo(ring) {
       if (!ring || ring.length < 3) return (ring || []).map((p) => [p[0], p[1]]);
       const visto = {};
@@ -3757,15 +4316,9 @@
         pts.push([Number(p[0]), Number(p[1])]);
       });
       if (pts.length < 3) return pts;
-      const cy = pts.reduce((s, p) => s + p[0], 0) / pts.length;
-      const cx = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-      pts.sort((a, b) => Math.atan2(a[0] - cy, a[1] - cx) - Math.atan2(b[0] - cy, b[1] - cx));
-      let a = 0;
-      for (let i = 0; i < pts.length; i++) {
-        const j = (i + 1) % pts.length;
-        a += pts[i][1] * pts[j][0] - pts[j][1] * pts[i][0];
-      }
-      if (a < 0) pts.reverse();
+      if (!anilloSeCruza(pts)) return pts;
+      const radial = ordenarAnilloPorAngulo(pts);
+      if (!anilloSeCruza(radial)) return radial;
       return pts;
     }
     function cruzLatLon(a, b, p) {
@@ -4111,6 +4664,15 @@
         : (hayAnillo ? (MARCA + " · " + fmtHa(ha)) : MARCA)));
       store.campoActivo = snapshotFormCampo();
       store.campoActivo.nombre = store.nombreCampo;
+      if (campoAbiertoId) {
+        store.campoActivo.id = campoAbiertoId;
+        const prevAb = (store.camposGuardados || []).find((c) => c && c.id === campoAbiertoId);
+        if (prevAb) {
+          if (!store.campoActivo.fecha) store.campoActivo.fecha = prevAb.fecha || prevAb.actualizado || "";
+          if (prevAb.sanidad) store.campoActivo.sanidad = prevAb.sanidad;
+          if (prevAb.pastizal) store.campoActivo.pastizal = prevAb.pastizal;
+        }
+      }
       saveStore(store);
       pintarCartelCampo();
       pintarConvSat(cx, cy);
@@ -4416,6 +4978,7 @@
       if (!store.campoActivo) return;
       store.campoActivo.aguadas = aguadas.map((a) => ({ name: a.name, lat: a.lat, lon: a.lon }));
       saveStore(store);
+      try { sincronizarCampoAbierto(); } catch (e) {}
     }
     function quitarAguada(id) {
       if (esDemoCalera || !id) return;
@@ -4500,7 +5063,7 @@
       document.querySelectorAll("#desplegables details").forEach((d) => { d.open = false; });
     }
     map.on("click", (ev) => {
-      if (document.body.classList.contains("vista-inicio") || document.body.classList.contains("vista-informe") || document.body.classList.contains("vista-ubicar") || document.body.classList.contains("vista-sanidad") || document.body.classList.contains("vista-carbono") || document.body.classList.contains("vista-alerta") || document.body.classList.contains("vista-hacienda")) return;
+      if (document.body.classList.contains("vista-inicio") || document.body.classList.contains("vista-informe") || document.body.classList.contains("vista-ubicar") || document.body.classList.contains("vista-sanidad") || document.body.classList.contains("vista-carbono") || document.body.classList.contains("vista-alerta") || document.body.classList.contains("vista-hacienda") || document.body.classList.contains("vista-campos")) return;
       cerrarSolapasMapa();
       setPanel(false);
       if (agregarEsquinaSat(ev.latlng)) return;
@@ -4558,12 +5121,14 @@
         aplicarNombre(nom);
         store.consulta = Object.assign({}, store.consulta || {}, { prod: nom, propietario: prop, tel: tel });
         saveStore(store);
+        try { sincronizarCampoAbierto(); } catch (e) {}
         flashActualizar(btn, av, "Nombre y contacto actualizados.");
         try { pintarCifrasActuales(); } catch (e) {}
         return;
       }
       if (letra === "B") {
         cargarCampoProductor();
+        try { sincronizarCampoAbierto(); } catch (e) {}
         flashActualizar(btn, av, "Ubicación actualizada en el satélite.");
         try { pintarCifrasActuales(); } catch (e) {}
         return;
@@ -4580,6 +5145,7 @@
           refrescarMapa();
         }
         saveStore(store);
+        try { sincronizarCampoAbierto(); } catch (e) {}
         flashActualizar(btn, av, n <= 1
           ? "Un lote. Actualizado."
           : (n + " lotes actualizados."));
@@ -4588,6 +5154,7 @@
       }
       if (letra === "D") {
         onCambioEstacionOtbn();
+        try { sincronizarCampoAbierto(); } catch (e) {}
         flashActualizar(btn, av, "Época y OTBN actualizados.");
         try { pintarCifrasActuales(); } catch (e) {}
         return;
@@ -4600,6 +5167,7 @@
         if (typeof llenar === "function") llenar();
         refrescarMapa();
         const n = nAnimales((document.getElementById("fCabezas") || {}).value);
+        try { sincronizarCampoAbierto(); } catch (e) {}
         flashActualizar(btn, av, n
           ? (n + " " + especieAct().plural + " actualizadas.")
           : "Tipo de hacienda actualizado.");
@@ -4646,31 +5214,7 @@
       }
     });
     document.getElementById("btnGuardarCampo").addEventListener("click", () => {
-      const snap = snapshotFormCampo();
-      if (!snap.lat && !snap.limites) {
-        decirPlano("Cargue un punto, las esquinas o un plano antes de guardar.");
-        return;
-      }
-      if (!snap.nombre) snap.nombre = "Campo " + (store.camposGuardados.length + 1);
-      store.camposGuardados.push(snap);
-      if (store.camposGuardados.length > 8) store.camposGuardados = store.camposGuardados.slice(-8);
-      saveStore(store);
-      pintarListaCampos();
-      const cajaEnlace = document.getElementById("enlaceCelular");
-      const inputEnlace = document.getElementById("enlaceCelularUrl");
-      if (snap.anillo && snap.anillo.length >= 3 && cajaEnlace && inputEnlace) {
-        const url = location.origin + location.pathname + "?ver=" + encodeURIComponent(codificarVer({
-          n: snap.nombre,
-          ha: snap.ha || "",
-          r: snap.anillo.map((p) => [Math.round(p[0] * 1e5) / 1e5, Math.round(p[1] * 1e5) / 1e5]),
-          p: snap.propietario || ""
-        }));
-        inputEnlace.value = url;
-        cajaEnlace.hidden = false;
-        decirPlano("Campo guardado en esta computadora. El enlace abre el perímetro en el celular, sin guardar.");
-      } else {
-        decirPlano("Campo guardado. Para ver el perímetro en el celular, primero cierre el alambrado con las esquinas.");
-      }
+      guardarCampoDesdeForm();
     });
     const btnCopiarCelular = document.getElementById("btnCopiarCelular");
     if (btnCopiarCelular) {
@@ -4686,22 +5230,31 @@
         }
       });
     }
-    document.getElementById("listaCampos").addEventListener("click", (ev) => {
-      const usar = ev.target.closest("[data-usar]");
-      const borrar = ev.target.closest("[data-borrar]");
-      if (usar) {
-        const c = store.camposGuardados[Number(usar.dataset.usar)];
-        if (!c) return;
-        aplicarFormCampo(c);
-        cargarCampoProductor();
-        decirPlano("Campo activo: " + (c.nombre || "sin nombre") + ".");
-      }
-      if (borrar) {
-        store.camposGuardados.splice(Number(borrar.dataset.borrar), 1);
-        saveStore(store);
-        pintarListaCampos();
-      }
-    });
+    const listaCamposEl = document.getElementById("listaCampos");
+    if (listaCamposEl) listaCamposEl.addEventListener("click", alClickListaCampos);
+    const listaCamposTab = document.getElementById("listaCamposCargados");
+    if (listaCamposTab) listaCamposTab.addEventListener("click", alClickListaCampos);
+    const btnCampoNuevo = document.getElementById("btnCampoNuevo");
+    if (btnCampoNuevo) btnCampoNuevo.addEventListener("click", empezarCampoNuevo);
+    const btnExportarCampos = document.getElementById("btnExportarCampos");
+    if (btnExportarCampos) btnExportarCampos.addEventListener("click", exportarCampos);
+    const btnImportarCampos = document.getElementById("btnImportarCampos");
+    const archivoCampos = document.getElementById("archivoCampos");
+    if (btnImportarCampos && archivoCampos) {
+      btnImportarCampos.addEventListener("click", () => archivoCampos.click());
+      archivoCampos.addEventListener("change", async (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        ev.target.value = "";
+        if (!f) return;
+        try {
+          const data = JSON.parse(await f.text());
+          const res = importarRespaldo(data);
+          decirCampos("Listo. Se agregaron " + res.sumados + " y se actualizaron " + res.actualizados + ". Los demás campos de este navegador siguen.", true);
+        } catch (e) {
+          decirCampos("No se pudo leer el archivo. Use un respaldo exportado desde Campos cargados.", false);
+        }
+      });
+    }
     pintarListaCampos();
 
     const capaRelieveLocal = L.featureGroup();
@@ -5012,6 +5565,7 @@
     verTodo();
     setTimeout(() => {
       map.invalidateSize();
+      if (document.body.classList.contains("panel-abierto")) return;
       if (esDemoCalera) verTodo();
       else verCampo();
     }, 280);
@@ -5504,9 +6058,10 @@
       refrescarMapa();
       abrir(1);
     }
+    try { pintarListaCampos(); } catch (e) {}
 
     function mostrarVista(id) {
-      document.body.classList.remove("vista-inicio", "vista-visor", "vista-informe", "vista-ubicar", "vista-sanidad", "vista-carbono", "vista-alerta", "vista-hacienda");
+      document.body.classList.remove("vista-inicio", "vista-visor", "vista-informe", "vista-ubicar", "vista-sanidad", "vista-carbono", "vista-alerta", "vista-hacienda", "vista-campos");
       document.body.classList.add("vista-" + id);
       const marca = { sanidad: "hacienda", carbono: "hacienda", alerta: "hacienda", ubicar: "visor" }[id] || id;
       document.querySelectorAll(".topbar .desk button, .nav-bajo button").forEach((b) => {
@@ -5531,6 +6086,9 @@
       if (id === "carbono") pintarCarbono();
       if (id === "alerta") pintarAlerta();
       if (id === "hacienda") pintarHacienda();
+      if (id === "campos") {
+        try { pintarListaCampos(); } catch (e) {}
+      }
     }
     function irConsulta() {
       mostrarVista("visor");
@@ -6236,6 +6794,8 @@
       }
     });
     document.getElementById("btnIrInforme").addEventListener("click", () => mostrarVista("informe"));
+    const btnIrCampos = document.getElementById("btnIrCampos");
+    if (btnIrCampos) btnIrCampos.addEventListener("click", () => mostrarVista("campos"));
     document.getElementById("btnInformeMenu").addEventListener("click", () => { setPanel(false); mostrarVista("informe"); });
     document.getElementById("btnImprimir").addEventListener("click", () => window.print());
     document.getElementById("btnVolverMapa").addEventListener("click", () => mostrarVista("visor"));
@@ -6547,12 +7107,12 @@
         let campo = (store.camposGuardados || []).find((c) => String(c.nombre || c.prod || "").trim().toLowerCase() === nombre.toLowerCase());
         if (!campo) {
           campo = {
+            id: nuevoIdCampo(),
             nombre: nombre, prod: nombre, propietario: (id && id.p) || "",
             ha: (id && id.ha) || "", anillo: (id && id.r) || null,
-            fecha: item.fecha, sanidad: []
+            fecha: item.fecha, actualizado: item.fecha, sanidad: []
           };
           store.camposGuardados.push(campo);
-          if (store.camposGuardados.length > 8) store.camposGuardados = store.camposGuardados.slice(-8);
         }
         if (!Array.isArray(campo.sanidad)) campo.sanidad = [];
         const ya = campo.sanidad.some((x) => x.fecha === item.fecha && x.texto === item.texto);
@@ -6736,12 +7296,12 @@
         let campo = (store.camposGuardados || []).find((c) => String(c.nombre || c.prod || "").trim().toLowerCase() === nombre.toLowerCase());
         if (!campo) {
           campo = {
+            id: nuevoIdCampo(),
             nombre: nombre, prod: nombre, propietario: (id && id.p) || "",
             ha: (id && id.ha) || "", anillo: (id && id.r) || null,
-            fecha: item.fecha, pastizal: []
+            fecha: item.fecha, actualizado: item.fecha, pastizal: []
           };
           store.camposGuardados.push(campo);
-          if (store.camposGuardados.length > 8) store.camposGuardados = store.camposGuardados.slice(-8);
         }
         if (!Array.isArray(campo.pastizal)) campo.pastizal = [];
         const ya = campo.pastizal.some((x) => x.fecha === item.fecha && x.texto === item.texto);
