@@ -4261,6 +4261,49 @@
       }
       return out.length >= 3 ? out : [];
     }
+    function segmentosSeCruzan(a, b, c, d) {
+      function cruz(p, q, r) {
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+      }
+      function signo(v) {
+        const eps = 1e-12;
+        if (v > eps) return 1;
+        if (v < -eps) return -1;
+        return 0;
+      }
+      const s1 = signo(cruz(a, b, c));
+      const s2 = signo(cruz(a, b, d));
+      const s3 = signo(cruz(c, d, a));
+      const s4 = signo(cruz(c, d, b));
+      if (!s1 || !s2 || !s3 || !s4) return false;
+      return s1 !== s2 && s3 !== s4;
+    }
+    function anilloSeCruza(ring) {
+      const n = ring.length;
+      if (n < 4) return false;
+      for (let i = 0; i < n; i++) {
+        const a = ring[i], b = ring[(i + 1) % n];
+        for (let j = i + 2; j < n; j++) {
+          if (i === 0 && j === n - 1) continue;
+          const c = ring[j], d = ring[(j + 1) % n];
+          if (segmentosSeCruzan(a, b, c, d)) return true;
+        }
+      }
+      return false;
+    }
+    function ordenarAnilloPorAngulo(pts) {
+      const cy = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+      const cx = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+      const out = pts.map((p) => [p[0], p[1]]);
+      out.sort((a, b) => Math.atan2(a[0] - cy, a[1] - cx) - Math.atan2(b[0] - cy, b[1] - cx));
+      let area = 0;
+      for (let i = 0; i < out.length; i++) {
+        const j = (i + 1) % out.length;
+        area += out[i][1] * out[j][0] - out[j][1] * out[i][0];
+      }
+      if (area < 0) out.reverse();
+      return out;
+    }
     function normalizarAnilloCampo(ring) {
       if (!ring || ring.length < 3) return (ring || []).map((p) => [p[0], p[1]]);
       const visto = {};
@@ -4273,15 +4316,9 @@
         pts.push([Number(p[0]), Number(p[1])]);
       });
       if (pts.length < 3) return pts;
-      const cy = pts.reduce((s, p) => s + p[0], 0) / pts.length;
-      const cx = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-      pts.sort((a, b) => Math.atan2(a[0] - cy, a[1] - cx) - Math.atan2(b[0] - cy, b[1] - cx));
-      let a = 0;
-      for (let i = 0; i < pts.length; i++) {
-        const j = (i + 1) % pts.length;
-        a += pts[i][1] * pts[j][0] - pts[j][1] * pts[i][0];
-      }
-      if (a < 0) pts.reverse();
+      if (!anilloSeCruza(pts)) return pts;
+      const radial = ordenarAnilloPorAngulo(pts);
+      if (!anilloSeCruza(radial)) return radial;
       return pts;
     }
     function cruzLatLon(a, b, p) {
